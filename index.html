@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الكاملة لاختصارات الكيبورد | علي عدنان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --card-gradient: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+            --key-gradient: linear-gradient(180deg, #f5f7fa 0%, #e4e8ec 100%);
+            --accent-primary: #667eea;
+            --text-dark: #1a1a2e;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow-hover: 0 20px 60px rgba(102, 126, 234, 0.25);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--dark-gradient);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-top: 100px;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 87, 108, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 30px) scale(1.1); }
+        }
+
+        header {
+            background: var(--primary-gradient);
+            color: var(--white);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 40px 40px;
+            margin-top: -60px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .navbar-container {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 8px 15px;
+            border-radius: 100px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+            max-width: 95%;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+            padding: 0 15px;
+            border-left: 1px solid rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            padding: 5px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-dark);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn i {
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+        }
+
+        .nav-btn:hover {
+            color: var(--accent-primary);
+            background: rgba(102, 126, 234, 0.08);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active i {
+            color: white;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: -50px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            background: var(--white);
+            border-radius: 50px;
+            padding: 8px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            color: var(--accent-primary);
+            font-size: 1.3rem;
+            padding: 0 20px;
+        }
+
+        #searchInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 18px 0;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            background: transparent;
+        }
+
+        .search-stats {
+            background: var(--accent-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .category-section {
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            scroll-margin-top: 140px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px 30px;
+            background: var(--card-gradient);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .category-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .category-count {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: auto;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .shortcut-card {
+            background: var(--card-gradient);
+            padding: 22px 25px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(102, 126, 234, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .shortcut-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .shortcut-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .shortcut-card:hover::before {
+            opacity: 1;
+        }
+
+        .shortcut-desc {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .keys-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        kbd {
+            background: var(--key-gradient);
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: 'Segoe UI', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            box-shadow: 0 3px 0 #b0b5bb;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        kbd.modifier {
+            background: linear-gradient(180deg, #e8eeff 0%, #d0d9f0 100%);
+            border-color: #a0b0d0;
+            color: #4a5580;
+        }
+
+        kbd.action {
+            background: linear-gradient(180deg, #fff0f3 0%, #ffd6e0 100%);
+            border-color: #ffb6c9;
+            color: #c92a5a;
+        }
+
+        kbd.function {
+            background: linear-gradient(180deg, #e3f9e5 0%, #c8f0cc 100%);
+            border-color: #96d89c;
+            color: #2b7a36;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+        }
+
+        .signature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px 50px;
+            border-radius: 20px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .signature-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .signature-card p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            direction: ltr;
+        }
+
+        .signature-card .arabic {
+            direction: rtl;
+            margin-top: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-info {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        .contact-item.telegram:hover {
+            background: #0088cc;
+            border-color: #0088cc;
+            transform: translateY(-3px);
+        }
+
+        .contact-item.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 900px) {
+            .nav-logo { display: none; }
+            header h1 { font-size: 2.2rem; }
+            .nav-btn { padding: 10px 15px; font-size: 0.85rem; }
+            body { padding-top: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <div class="bg-animation"></div>
+
+    <div class="navbar-container">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <i class="fas fa-keyboard"></i> Ali Adnan
+            </div>
+            <div class="nav-links" id="navLinks"></div>
+        </nav>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>الموسوعة الشاملة لاختصارات الكيبورد</h1>
+            <p>دليلك المتكامل لجميع اختصارات لوحة المفاتيح - ويندوز، أوفيس، أدوبي، برمجة، وأكثر</p>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن أي اختصار... (مثال: نسخ، فوتوشوب، حفظ)">
+            <span class="search-stats" id="statsCount">0 اختصار</span>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent"></div>
+
+    <footer>
+        <div class="signature-card">
+            <h3>Ali Adnan</h3>
+            <p>Programmed & Designed by Ali Adnan</p>
+            <p class="arabic">تمت البرمجة والتصميم بواسطة علي عدنان</p>
+            <div class="contact-info">
+                <a href="https://t.me/xrt3x" target="_blank" class="contact-item telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>@xrt3x</span>
+                </a>
+                <a href="https://instagram.com/xrt3x" target="_blank" class="contact-item instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>@xrt3x</span>
+                </a>
+            </div>
+        </div>
+        <p class="copyright">© <span id="currentYear"></span> جميع الحقوق محفوظة | علي عدنان</p>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 800);
+        });
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // قاعدة البيانات الكاملة بجميع الاختصارات
+        const database = [
+            {
+                id: "windows",
+                title: "ويندوز",
+                icon: "🪟",
+                navIcon: "fa-windows",
+                data: [
+                    { k: ["Win"], d: "فتح قائمة ابدأ" },
+                    { k: ["Win", "L"], d: "قفل الشاشة" },
+                    { k: ["Win", "D"], d: "إظهار سطح المكتب" },
+                    { k: ["Win", "E"], d: "مستكشف الملفات" },
+                    { k: ["Win", "I"], d: "الإعدادات" },
+                    { k: ["Win", "R"], d: "نافذة تشغيل Run" },
+                    { k: ["Win", "S"], d: "البحث في ويندوز" },
+                    { k: ["Win", "A"], d: "مركز الإشعارات" },
+                    { k: ["Win", "V"], d: "سجل الحافظة Clipboard" },
+                    { k: ["Win", "."], d: "لوحة الإيموجي والرموز" },
+                    { k: ["Win", "X"], d: "قائمة الطاقة السريعة" },
+                    { k: ["Win", "P"], d: "إعدادات العرض Projector" },
+                    { k: ["Win", "Tab"], d: "عرض المهام Task View" },
+                    { k: ["Win", "1-9"], d: "فتح برنامج من شريط المهام" },
+                    { k: ["Win", "T"], d: "تثبيت برنامج على شريط المهام" },
+                    { k: ["Win", "B"], d: "التركيز على شريط المهام" },
+                    { k: ["Win", "G"], d: "شريط ألعاب Xbox" },
+                    { k: ["Win", "Alt", "R"], d: "تسجيل الشاشة" },
+                    { k: ["Win", "Alt", "T"], d: "تسجيل آخر 30 ثانية" },
+                    { k: ["Win", "Shift", "S"], d: "أداة القص Screenshot" },
+                    { k: ["Win", "PrintScreen"], d: "حفظ لقطة شاشة" },
+                    { k: ["PrintScreen"], d: "صورة كاملة للشاشة" },
+                    { k: ["Alt", "Tab"], d: "التبديل بين النوافذ" },
+                    { k: ["Alt", "Shift", "Tab"], d: "التبديل العكسي" },
+                    { k: ["Alt", "F4"], d: "إغلاق البرنامج الحالي" },
+                    { k: ["Alt", "Space"], d: "قائمة النافذة" },
+                    { k: ["Alt", "Enter"], d: "خصائص الملف المحدد" },
+                    { k: ["Ctrl", "Shift", "Esc"], d: "مدير المهام مباشرة" },
+                    { k: ["Ctrl", "Alt", "Del"], d: "شاشة الأمان" },
+                    { k: ["Ctrl", "Esc"], d: "فتح قائمة ابدأ" },
+                    { k: ["Shift", "F10"], d: "القائمة السياقية (كليك يمين)" },
+                    { k: ["F1"], d: "المساعدة" },
+                    { k: ["F2"], d: "إعادة تسمية" },
+                    { k: ["F3"], d: "بحث في الملفات" },
+                    { k: ["F4"], d: "فتح شريط العنوان" },
+                    { k: ["F5"], d: "تحديث" },
+                    { k: ["F6"], d: "التنقل بين العناصر" },
+                    { k: ["F10"], d: "تفعيل شريط القوائم" },
+                    { k: ["F11"], d: "ملء الشاشة" },
+                    { k: ["Win", "+"], d: "المكبرة تكبير" },
+                    { k: ["Win", "-"], d: "المكبرة تصغير" },
+                    { k: ["Win", "Esc"], d: "إغلاق المكبرة" },
+                    { k: ["Win", "H"], d: "الكتابة الصوتية" },
+                    { k: ["Win", "K"], d: "اتصال بعرض لاسلكي" },
+                    { k: ["Win", "M"], d: "تصغير كل النوافذ" },
+                    { k: ["Win", "Shift", "M"], d: "تكبير النوافذ المصغرة" },
+                    { k: ["Win", "Home"], d: "تصغير كل ما عدا النافذة الحالية" },
+                    { k: ["Win", "Up"], d: "تكبير النافذة" },
+                    { k: ["Win", "Down"], d: "تصغير النافذة" },
+                    { k: ["Win", "Left"], d: "نافذة لليسار" },
+                    { k: ["Win", "Right"], d: "نافذة لليمين" },
+                    { k: ["Win", "Shift", "Left"], d: "نقل لليسار" },
+                    { k: ["Win", "Shift", "Right"], d: "نقل لليمين" },
+                    { k: ["Win", "Ctrl", "D"], d: "سطح مكتب افتراضي جديد" },
+                    { k: ["Win", "Ctrl", "F4"], d: "إغلاق سطح مكتب افتراضي" },
+                    { k: ["Win", "Ctrl", "Left"], d: "سطح مكتب سابق" },
+                    { k: ["Win", "Ctrl", "Right"], d: "سطح مكتب تالي" },
+                    { k: ["Win", "Ctrl", "F"], d: "بحث عن أجهزة" },
+                    { k: ["Win", "Pause"], d: "خصائص النظام" },
+                    { k: ["Win", "Ctrl", "Enter"], d: "قارئ الشاشة Narrator" },
+                    { k: ["Win", "Ctrl", "C"], d: "فلتر الألوان" },
+                    { k: ["Shift", "x5"], d: "تفعيل Sticky Keys" },
+                    { k: ["Alt", "Shift", "NumLock"], d: "تفعيل Mouse Keys" }
+                ]
+            },
+            {
+                id: "general",
+                title: "عام",
+                icon: "✂️",
+                navIcon: null,
+                data: [
+                    { k: ["Ctrl", "C"], d: "نسخ Copy" },
+                    { k: ["Ctrl", "X"], d: "قص Cut" },
+                    { k: ["Ctrl", "V"], d: "لصق Paste" },
+                    { k: ["Ctrl", "Shift", "V"], d: "لصق بدون تنسيق" },
+                    { k: ["Ctrl", "Z"], d: "تراجع Undo" },
+                    { k: ["Ctrl", "Y"], d: "إعادة Redo" },
+                    { k: ["Ctrl", "A"], d: "تحديد الكل Select All" },
+                    { k: ["Ctrl", "S"], d: "حفظ Save" },
+                    { k: ["Ctrl", "Shift", "S"], d: "حفظ باسم Save As" },
+                    { k: ["Ctrl", "P"], d: "طباعة Print" },
+                    { k: ["Ctrl", "F"], d: "بحث Find" },
+                    { k: ["Ctrl", "H"], d: "بحث واستبدال Replace" },
+                    { k: ["Ctrl", "N"], d: "نافذة جديدة New" },
+                    { k: ["Ctrl", "O"], d: "فتح ملف Open" },
+                    { k: ["Ctrl", "W"], d: "إغلاق التبويب Close" },
+                    { k: ["Ctrl", "Q"], d: "خروج من البرنامج Quit" },
+                    { k: ["Ctrl", "T"], d: "تبويب جديد Tab" },
+                    { k: ["Delete"], d: "حذف Delete" },
+                    { k: ["Shift", "Delete"], d: "حذف نهائي Permanent Delete" },
+                    { k: ["Ctrl", "Delete"], d: "حذف كلمة كاملة" },
+                    { k: ["Backspace"], d: "حذف حرف للخلف" },
+                    { k: ["Ctrl", "Backspace"], d: "حذف كلمة للخلف" },
+                    { k: ["Insert"], d: "تبديل وضع الإدراج" },
+                    { k: ["Home"], d: "بداية السطر" },
+                    { k: ["End"], d: "نهاية السطر" },
+                    { k: ["Ctrl", "Home"], d: "بداية المستند" },
+                    { k: ["Ctrl", "End"], d: "نهاية المستند" },
+                    { k: ["Page Up"], d: "صفحة لأعلى" },
+                    { k: ["Page Down"], d: "صفحة لأسفل" },
+                    { k: ["Ctrl", "Page Up"], d: "تبويب سابق" },
+                    { k: ["Ctrl", "Page Down"], d: "تبويب تالي" },
+                    { k: ["Tab"], d: "انتقال للحقل التالي" },
+                    { k: ["Shift", "Tab"], d: "انتقال للحقل السابق" },
+                    { k: ["Esc"], d: "إلغاء Exit/Cancel" },
+                    { k: ["Enter"], d: "تنفيذ/سطر جديد" },
+                    { k: ["Space"], d: "مسافة/تحديد" },
+                    { k: ["Ctrl", "Shift", "N"], d: "مجلد جديد" },
+                    { k: ["Ctrl", "Mouse Wheel"], d: "تكبير/تصغير" },
+                    { k: ["Middle Click"], d: "إغلاق تبويب" },
+                    { k: ["Ctrl", "Click"], d: "تحديد متعدد" },
+                    { k: ["Shift", "Click"], d: "تحديد نطاق" },
+                    { k: ["F5"], d: "تحديث Refresh" },
+                    { k: ["Ctrl", "F5"], d: "تحديث كامل Hard Refresh" }
+                ]
+            },
+            {
+                id: "browsers",
+                title: "متصفحات",
+                icon: "🌐",
+                navIcon: null,
+                data: [
+                    { k: ["Ctrl", "T"], d: "تبويب جديد New Tab" },
+                    { k: ["Ctrl", "W"], d: "إغلاق التبويب Close Tab" },
+                    { k: ["Ctrl", "Shift", "T"], d: "إعادة فتح تبويب مغلق" },
+                    { k: ["Ctrl", "Tab"], d: "التبويب التالي" },
+                    { k: ["Ctrl", "Shift", "Tab"], d: "التبويب السابق" },
+                    { k: ["Ctrl", "1-8"], d: "الذهاب لتبويب محدد" },
+                    { k: ["Ctrl", "9"], d: "آخر تبويب" },
+                    { k: ["Ctrl", "L"], d: "تحديد شريط العنوان" },
+                    { k: ["Ctrl", "D"], d: "إضافة للمفضلة Bookmark" },
+                    { k: ["Ctrl", "Shift", "D"], d: "إضافة كل التبويبات للمفضلة" },
+                    { k: ["Ctrl", "Shift", "B"], d: "إظهار شريط المفضلة" },
+                    { k: ["Ctrl", "J"], d: "التنزيلات Downloads" },
+                    { k: ["Ctrl", "H"], d: "السجل History" },
+                    { k: ["Ctrl", "Shift", "N"], d: "تصفح متخفي Incognito" },
+                    { k: ["Ctrl", "Shift", "Del"], d: "مسح بيانات التصفح" },
+                    { k: ["Ctrl", "+"], d: "تكبير الصفحة Zoom In" },
+                    { k: ["Ctrl", "-"], d: "تصغير الصفحة Zoom Out" },
+                    { k: ["Ctrl", "0"], d: "إعادة التكبير Reset Zoom" },
+                    { k: ["F11"], d: "ملء الشاشة Fullscreen" },
+                    { k: ["F12"], d: "أدوات المطور DevTools" },
+                    { k: ["F5"], d: "تحديث الصفحة" },
+                    { k: ["Ctrl", "R"], d: "تحديث الصفحة" },
+                    { k: ["Ctrl", "F5"], d: "تحديث كامل Hard Refresh" },
+                    { k: ["Ctrl", "P"], d: "طباعة الصفحة" },
+                    { k: ["Ctrl", "S"], d: "حفظ الصفحة" },
+                    { k: ["Ctrl", "U"], d: "عرض مصدر الصفحة" },
+                    { k: ["Ctrl", "Shift", "I"], d: "فحص العنصر" },
+                    { k: ["Ctrl", "Shift", "C"], d: "فحص العنصر مباشرة" },
+                    { k: ["Ctrl", "Shift", "J"], d: "وحدة تحكم Console" },
+                    { k: ["Ctrl", "Shift", "A"], d: "الإضافات Add-ons" },
+                    { k: ["Ctrl", "K"], d: "بحث سريع" },
+                    { k: ["Ctrl", "Enter"], d: "إضافة www. و .com" },
+                    { k: ["Alt", "Home"], d: "الصفحة الرئيسية" },
+                    { k: ["Alt", "Left"], d: "رجوع Back" },
+                    { k: ["Alt", "Right"], d: "تقدم Forward" },
+                    { k: ["Space"], d: "نزول لأسفل" },
+                    { k: ["Shift", "Space"], d: "صعود لأعلى" },
+                    { k: ["Home"], d: "أعلى الصفحة" },
+                    { k: ["End"], d: "أسفل الصفحة" },
+                    { k: ["F3"], d: "بحث في الصفحة" },
+                    { k: ["Ctrl", "G"], d: "النتيجة التالية للبحث" },
+                    { k: ["Ctrl", "Shift", "G"], d: "النتيجة السابقة للبحث" }
+                ]
+            },
+            {
+                id: "word",
+                title: "وورد",
+                icon: "📝",
+                navIcon: null,
+                data: [
+                    { k: ["Ctrl", "B"], d: "عريض Bold" },
+                    { k: ["Ctrl", "I"], d: "مائل Italic" },
+                    { k: ["Ctrl", "U"], d: "تسطير Underline" },
+                    { k: ["Ctrl", "Shift", "W"], d: "تسطير الكلمات فقط" },
+                    { k: ["Ctrl", "Shift", "D"], d: "تسطير مزدوج" },
+                    { k: ["Ctrl", "Shift", "A"], d: "حروف كبيرة صغيرة" },
+                    { k: ["Ctrl", "Shift", "K"], d: "حروف صغيرة" },
+                    { k: ["Ctrl", "Shift", "L"], d: "نقاط تعداد Bullets" },
+                    { k: ["Ctrl", "="], d: "منخفض Subscript" },
+                    { k: ["Ctrl", "Shift", "+"], d: "مرتفع Superscript" },
+                    { k: ["Ctrl", "E"], d: "توسيط Center" },
+                    { k: ["Ctrl", "R"], d: "يمين Right" },
+                    { k: ["Ctrl", "L"], d: "يسار Left" },
+                    { k: ["Ctrl", "J"], d: "ضبط Justify" },
+                    { k: ["Ctrl", "1"], d: "تباعد أسطر 1" },
+                    { k: ["Ctrl", "2"], d: "تباعد أسطر 2" },
+                    { k: ["Ctrl", "5"], d: "تباعد أسطر 1.5" },
+                    { k: ["Ctrl", "0"], d: "إضافة/إزالة مسافة قبل الفقرة" },
+                    { k: ["Ctrl", "K"], d: "رابط تشعبي Hyperlink" },
+                    { k: ["Ctrl", "Shift", "F"], d: "تغيير الخط Font" },
+                    { k: ["Ctrl", "Shift", "P"], d: "تغيير حجم الخط Size" },
+                    { k: ["Ctrl", "Shift", ">"], d: "تكبير الخط" },
+                    { k: ["Ctrl", "Shift", "<"], d: "تصغير الخط" },
+                    { k: ["Ctrl", "]"], d: "تكبير الخط نقطة" },
+                    { k: ["Ctrl", "["], d: "تصغير الخط نقطة" },
+                    { k: ["Ctrl", "Enter"], d: "صفحة جديدة Page Break" },
+                    { k: ["Ctrl", "Shift", "Enter"], d: "فصل أعمدة" },
+                    { k: ["Ctrl", "Shift", "C"], d: "نسخ التنسيق" },
+                    { k: ["Ctrl", "Shift", "V"], d: "لصق التنسيق" },
+                    { k: ["Ctrl", "Shift", "S"], d: "تطبيق نمط Style" },
+                    { k: ["Ctrl", "Alt", "1"], d: "عنوان 1 Heading 1" },
+                    { k: ["Ctrl", "Alt", "2"], d: "عنوان 2 Heading 2" },
+                    { k: ["Ctrl", "Alt", "3"], d: "عنوان 3 Heading 3" },
+                    { k: ["Ctrl", "Shift", "N"], d: "نمط عادي Normal" },
+                    { k: ["F7"], d: "مدقق الإملاء Spell Check" },
+                    { k: ["Shift", "F7"], d: "القاموس Thesaurus" },
+                    { k: ["Ctrl", "F12"], d: "فتح ملف Open" },
+                    { k: ["F12"], d: "حفظ باسم Save As" },
+                    { k: ["Ctrl", "F2"], d: "معاينة قبل الطباعة" },
+                    { k: ["Ctrl", "Shift", "F12"], d: "طباعة Print" },
+                    { k: ["Alt", "Shift", "D"], d: "إدراج التاريخ Date" },
+                    { k: ["Alt", "Shift", "T"], d: "إدراج الوقت Time" },
+                    { k: ["Ctrl", "Shift", "8"], d: "إظهار علامات التنسيق" }
+                ]
+            },
+            {
+                id: "excel",
+                title: "إكسل",
+                icon: "📊",
+                navIcon: null,
+                data: [
+                    { k: ["F2"], d: "تعديل الخلية Edit Cell" },
+                    { k: ["F4"], d: "تثبيت المرجع Absolute Reference" },
+                    { k: ["Alt", "="], d: "جمع تلقائي AutoSum" },
+                    { k: ["Ctrl", ";"], d: "إدراج التاريخ الحالي" },
+                    { k: ["Ctrl", "Shift", ":"], d: "إدراج الوقت الحالي" },
+                    { k: ["Ctrl", "1"], d: "تنسيق الخلايا Format Cells" },
+                    { k: ["Ctrl", "Shift", "$"], d: "تنسيق عملة Currency" },
+                    { k: ["Ctrl", "Shift", "%"], d: "تنسيق نسبة مئوية Percent" },
+                    { k: ["Ctrl", "Shift", "#"], d: "تنسيق تاريخ Date" },
+                    { k: ["Ctrl", "Shift", "@"], d: "تنسيق وقت Time" },
+                    { k: ["Ctrl", "Shift", "!"], d: "تنسيق رقم Number" },
+                    { k: ["Ctrl", "B"], d: "عريض Bold" },
+                    { k: ["Ctrl", "I"], d: "مائل Italic" },
+                    { k: ["Ctrl", "U"], d: "تسطير Underline" },
+                    { k: ["Ctrl", "5"], d: "يتوسطه خط Strikethrough" },
+                    { k: ["Ctrl", "9"], d: "إخفاء الصفوف Hide Rows" },
+                    { k: ["Ctrl", "0"], d: "إخفاء الأعمدة Hide Columns" },
+                    { k: ["Ctrl", "Shift", "9"], d: "إظهار الصفوف" },
+                    { k: ["Ctrl", "Shift", "0"], d: "إظهار الأعمدة" },
+                    { k: ["Ctrl", "PageUp"], d: "ورقة سابقة Previous Sheet" },
+                    { k: ["Ctrl", "PageDown"], d: "ورقة تالية Next Sheet" },
+                    { k: ["Ctrl", "Space"], d: "تحديد العمود Select Column" },
+                    { k: ["Shift", "Space"], d: "تحديد الصف Select Row" },
+                    { k: ["Ctrl", "A"], d: "تحديد الكل Select All" },
+                    { k: ["Ctrl", "Home"], d: "الخلية A1" },
+                    { k: ["Ctrl", "End"], d: "آخر خلية مستخدمة" },
+                    { k: ["Ctrl", "F"], d: "بحث Find" },
+                    { k: ["Ctrl", "H"], d: "استبدال Replace" },
+                    { k: ["Ctrl", "G"], d: "الذهاب إلى Go To" },
+                    { k: ["F5"], d: "الذهاب إلى Go To" },
+                    { k: ["Ctrl", "D"], d: "تكرار للأسفل Fill Down" },
+                    { k: ["Ctrl", "R"], d: "تكرار لليمين Fill Right" },
+                    { k: ["Alt", "Enter"], d: "سطر جديد داخل الخلية" },
+                    { k: ["Ctrl", "Shift", "L"], d: "تصفية Filter" },
+                    { k: ["Ctrl", "Shift", "U"], d: "توسيع/طي شريط الصيغة" },
+                    { k: ["Ctrl", "Alt", "V"], d: "لصق خاص Paste Special" },
+                    { k: ["Ctrl", "Shift", "+"], d: "إدراج خلايا Insert Cells" },
+                    { k: ["Ctrl", "-"], d: "حذف خلايا Delete Cells" },
+                    { k: ["Ctrl", "K"], d: "إدراج رابط Hyperlink" },
+                    { k: ["Alt", "F1"], d: "رسم بياني من البيانات" },
+                    { k: ["Alt", "F8"], d: "عرض الماكرو" },
+                    { k: ["Alt", "F11"], d: "محرر VBA" },
+                    { k: ["Shift", "F2"], d: "إدراج تعليق" },
+                    { k: ["Shift", "F3"], d: "إدراج دالة Function" },
+                    { k: ["Shift", "F11"], d: "ورقة جديدة" },
+                    { k: ["Shift", "F12"], d: "حفظ Save" }
+                ]
+            },
+            {
+                id: "photoshop",
+                title: "فوتوشوب",
+                icon: "🎨",
+                navIcon: null,
+                data: [
+                    { k: ["V"], d: "أداة التحريك Move Tool" },
+                    { k: ["M"], d: "أداة التحديد Marquee" },
+                    { k: ["L"], d: "أداة اللاسو Lasso" },
+                    { k: ["W"], d: "العصا السحرية Magic Wand" },
+                    { k: ["C"], d: "أداة القص Crop" },
+                    { k: ["I"], d: "قطارة الألوان Eyedropper" },
+                    { k: ["B"], d: "الفرشاة Brush" },
+                    { k: ["S"], d: "أداة الاستنساخ Clone Stamp" },
+                    { k: ["Y"], d: "فرشاة السجل History Brush" },
+                    { k: ["E"], d: "الممحاة Eraser" },
+                    { k: ["G"], d: "الدلو Paint Bucket" },
+                    { k: ["T"], d: "النص Type Tool" },
+                    { k: ["P"], d: "أداة القلم Pen Tool" },
+                    { k: ["U"], d: "الأشكال Shapes" },
+                    { k: ["H"], d: "أداة اليد Hand Tool" },
+                    { k: ["Z"], d: "الزوم Zoom Tool" },
+                    { k: ["D"], d: "ألوان افتراضية Default Colors" },
+                    { k: ["X"], d: "تبديل الألوان Swap Colors" },
+                    { k: ["Ctrl", "T"], d: "تحويل حر Free Transform" },
+                    { k: ["Ctrl", "J"], d: "طبقة جديدة عبر النسخ" },
+                    { k: ["Ctrl", "Shift", "N"], d: "طبقة جديدة New Layer" },
+                    { k: ["Ctrl", "G"], d: "مجموعة طبقات Group" },
+                    { k: ["Ctrl", "Shift", "G"], d: "إلغاء المجموعة Ungroup" },
+                    { k: ["Ctrl", "E"], d: "دمج الطبقات Merge Down" },
+                    { k: ["Ctrl", "Shift", "E"], d: "دمج كل الطبقات Merge All" },
+                    { k: ["Ctrl", "Alt", "Z"], d: "تراجع متعدد الخطوات" },
+                    { k: ["Ctrl", "Shift", "Z"], d: "إعادة Redo" },
+                    { k: ["Ctrl", "Z"], d: "تراجع/إعادة Undo/Redo" },
+                    { k: ["Ctrl", "D"], d: "إلغاء التحديد Deselect" },
+                    { k: ["Ctrl", "Shift", "D"], d: "إعادة التحديد Reselect" },
+                    { k: ["Ctrl", "Shift", "I"], d: "عكس التحديد Inverse" },
+                    { k: ["Ctrl", "Alt", "D"], d: "تحويم التحديد Feather" },
+                    { k: ["Ctrl", "H"], d: "إخفاء Extras" },
+                    { k: ["Ctrl", "R"], d: "إظهار المسطرة Rulers" },
+                    { k: ["Ctrl", ";"], d: "إظهار الإرشادات Guides" },
+                    { k: ["Ctrl", "'"], d: "إظهار الشبكة Grid" },
+                    { k: ["Ctrl", "Y"], d: "معاينة CMYK" },
+                    { k: ["Ctrl", "K"], d: "الإعدادات Preferences" },
+                    { k: ["Ctrl", "0"], d: "ملاءمة الشاشة Fit on Screen" },
+                    { k: ["Ctrl", "1"], d: "100% تكبير" },
+                    { k: ["Ctrl", "+"], d: "تكبير Zoom In" },
+                    { k: ["Ctrl", "-"], d: "تصغير Zoom Out" },
+                    { k: ["Space"], d: "يد مؤقتة Hand Tool" },
+                    { k: ["Caps Lock"], d: "دقة المؤشر" },
+                    { k: ["["], d: "تصغير الفرشاة" },
+                    { k: ["]"], d: "تكبير الفرشاة" },
+                    { k: ["Shift", "["], d: "تخفيف الفرشاة" },
+                    { k: ["Shift", "]"], d: "تقوية الفرشاة" },
+                    { k: ["Ctrl", "Click"], d: "تحديد محتوى الطبقة" },
+                    { k: ["Alt", "Backspace"], d: "ملء باللون الأمامي" },
+                    { k: ["Ctrl", "Backspace"], d: "ملء باللون الخلفي" },
+                    { k: ["Shift", "Backspace"], d: "ملء Fill Dialog" },
+                    { k: ["F"], d: "تبديل وضع الشاشة" },
+                    { k: ["Tab"], d: "إخفاء كل اللوحات" },
+                    { k: ["Shift", "Tab"], d: "إخفاء اللوحات الجانبية" },
+                    { k: ["Esc"], d: "إلغاء التحويل" },
+                    { k: ["Enter"], d: "تطبيق التحويل" }
+                ]
+            },
+            {
+                id: "vscode",
+                title: "برمجة",
+                icon: "💻",
+                navIcon: null,
+                data: [
+                    { k: ["Ctrl", "P"], d: "الذهاب لملف Go to File" },
+                    { k: ["Ctrl", "Shift", "P"], d: "لوحة الأوامر Command Palette" },
+                    { k: ["Ctrl", "/"], d: "تعليق/إلغاء تعليق Toggle Comment" },
+                    { k: ["Ctrl", "Shift", "/"], d: "تعليق كتلة Block Comment" },
+                    { k: ["Alt", "Up"], d: "تحريك سطر لأعلى Move Line Up" },
+                    { k: ["Alt", "Down"], d: "تحريك سطر لأسفل Move Line Down" },
+                    { k: ["Shift", "Alt", "Up"], d: "نسخ سطر لأعلى Copy Line Up" },
+                    { k: ["Shift", "Alt", "Down"], d: "نسخ سطر لأسفل Copy Line Down" },
+                    { k: ["Ctrl", "D"], d: "تحديد الكلمة التالية Select Next Occurrence" },
+                    { k: ["Ctrl", "L"], d: "تحديد السطر Select Line" },
+                    { k: ["Ctrl", "Shift", "K"], d: "حذف السطر Delete Line" },
+                    { k: ["Ctrl", "Enter"], d: "إدراج سطر بالأسفل Insert Line Below" },
+                    { k: ["Ctrl", "Shift", "Enter"], d: "إدراج سطر بالأعلى Insert Line Above" },
+                    { k: ["Ctrl", "Shift", "\\"], d: "الذهاب لقوس مطابق Go to Bracket" },
+                    { k: ["Ctrl", "]"], d: "إزاحة لليمين Indent Line" },
+                    { k: ["Ctrl", "["], d: "إزاحة لليسار Outdent Line" },
+                    { k: ["Ctrl", "Home"], d: "بداية الملف" },
+                    { k: ["Ctrl", "End"], d: "نهاية الملف" },
+                    { k: ["Ctrl", "Shift", "O"], d: "الذهاب للرمز Go to Symbol" },
+                    { k: ["Ctrl", "T"], d: "الذهاب للرمز في العمل" },
+                    { k: ["F12"], d: "الذهاب للتعريف Go to Definition" },
+                    { k: ["Alt", "F12"], d: "عرض التعريف Peek Definition" },
+                    { k: ["Ctrl", "Click"], d: "الذهاب للتعريف" },
+                    { k: ["Shift", "F12"], d: "عرض كل التعريفات" },
+                    { k: ["Ctrl", "B"], d: "إظهار/إخفاء الشريط الجانبي" },
+                    { k: ["Ctrl", "Shift", "E"], d: "مستكشف Explorer" },
+                    { k: ["Ctrl", "Shift", "F"], d: "بحث في الملفات Search" },
+                    { k: ["Ctrl", "Shift", "G"], d: "Git Source Control" },
+                    { k: ["Ctrl", "Shift", "D"], d: "تصحيح Debug" },
+                    { k: ["Ctrl", "Shift", "X"], d: "الإضافات Extensions" },
+                    { k: ["Ctrl", "`"], d: "فتح الطرفية Terminal" },
+                    { k: ["Ctrl", "Shift", "`"], d: "طرفية جديدة" },
+                    { k: ["Ctrl", "K", "Ctrl", "0"], d: "طي كل المناطق Fold All" },
+                    { k: ["Ctrl", "K", "Ctrl", "J"], d: "فك كل المناطق Unfold All" },
+                    { k: ["Shift", "Alt", "F"], d: "تنسيق المستند Format Document" },
+                    { k: ["Ctrl", "Space"], d: "اقتراح اقتراحات Trigger Suggest" },
+                    { k: ["F1"], d: "إظهار كل الإجراءات" },
+                    { k: ["Ctrl", "Shift", "M"], d: "عرض المشاكل Problems" },
+                    { k: ["F8"], d: "المشكلة التالية" },
+                    { k: ["Shift", "F8"], d: "المشكلة السابقة" },
+                    { k: ["F5"], d: "بدء التصحيح Start Debugging" },
+                    { k: ["F9"], d: "تبديل نقطة التوقف Toggle Breakpoint" },
+                    { k: ["F10"], d: "خطوة فوق Step Over" },
+                    { k: ["F11"], d: "خطوة داخل Step Into" },
+                    { k: ["Shift", "F11"], d: "خطوة خارج Step Out" },
+                    { k: ["Ctrl", "Shift", "F5"], d: "إعادة تشغيل التصحيح" },
+                    { k: ["Shift", "F5"], d: "إيقاف التصحيح Stop Debugging" }
+                ]
+            },
+            {
+                id: "games",
+                title: "ألعاب",
+                icon: "🎮",
+                navIcon: null,
+                data: [
+                    { k: ["Alt", "Tab"], d: "الخروج للسطح المكتبي" },
+                    { k: ["Alt", "Enter"], d: "ملء الشاشة Fullscreen" },
+                    { k: ["Alt", "F4"], d: "خروج من اللعبة" },
+                    { k: ["Esc"], d: "القائمة/إيقاف Pause Menu" },
+                    { k: ["F1-F12"], d: "أزرار المهارات Hotkeys" },
+                    { k: ["Tab"], d: "لوحة النتائج Scoreboard" },
+                    { k: ["M"], d: "الخريطة Map" },
+                    { k: ["I"], d: "المخزون Inventory" },
+                    { k: ["C"], d: "القفز/الانحناء Crouch" },
+                    { k: ["Shift"], d: "الجري Sprint" },
+                    { k: ["Ctrl"], d: "الانحناء Crouch" },
+                    { k: ["Space"], d: "القفز Jump" },
+                    { k: ["R"], d: "إعادة التلويد Reload" },
+                    { k: ["E"], d: "تفاعل Interact" },
+                    { k: ["Q"], d: "إلقاء/تبادل Throw/Swap" },
+                    { k: ["F"], d: "استخدام Use" },
+                    { k: ["G"], d: "إلقاء قنبلة Grenade" },
+                    { k: ["1-9"], d: "تبديل السلاح Weapon Switch" },
+                    { k: ["Mouse Wheel"], d: "تبديل السلاح" },
+                    { k: ["Ctrl", "Shift", "M"], d: "كتم الصوت Discord" },
+                    { k: ["Ctrl", "Shift", "D"], d: "إيقاف الميكروفون Discord" },
+                    { k: ["Ctrl", "Shift", "V"], d: "تبديل الصوت Discord" },
+                    { k: ["Win", "G"], d: "شريط ألعاب Xbox" },
+                    { k: ["Win", "Alt", "R"], d: "تسجيل الشاشة" },
+                    { k: ["Win", "Alt", "T"], d: "تسجيل آخر 30 ثانية" },
+                    { k: ["Win", "Alt", "G"], d: "تسجيل آخر 30 ثانية" },
+                    { k: ["Win", "Alt", "PrintScreen"], d: "لقطة شاشة للعبة" },
+                    { k: ["Win", "Alt", "M"], d: "تشغيل/إيقاف الميكروفون" },
+                    { k: ["Win", "Alt", "B"], d: "تشغيل/إيقاف البث" },
+                    { k: ["F2"], d: "حفظ سريع Quick Save" },
+                    { k: ["F3"], d: "تحميل سريع Quick Load" },
+                    { k: ["F5"], d: "حفظ سريع Quick Save" },
+                    { k: ["F9"], d: "تحميل سريع Quick Load" },
+                    { k: ["PrintScreen"], d: "لقطة شاشة" },
+                    { k: ["Alt", "PrintScreen"], d: "لقطة النافذة النشطة" },
+                    { k: ["Win", "PrintScreen"], d: "حفظ لقطة شاشة" },
+                    { k: ["Win", "Shift", "S"], d: "أداة القص" },
+                    { k: ["Win", "V"], d: "سجل الحافظة" },
+                    { k: ["Win", "."], d: "الإيموجي" },
+                    { k: ["Win", "H"], d: "الكتابة الصوتية" }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('mainContent');
+        const statsCount = document.getElementById('statsCount');
+        const navLinksContainer = document.getElementById('navLinks');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        const totalShortcuts = database.reduce((sum, cat) => sum + cat.data.length, 0);
+        statsCount.textContent = `${totalShortcuts} اختصار`;
+
+        // Render Nav
+        database.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            if (cat.id === 'windows') {
+                btn.innerHTML = `<i class="fab ${cat.navIcon}"></i> ${cat.title}`;
+            } else {
+                btn.innerHTML = `<span>${cat.title}</span>`;
+            }
+            btn.onclick = () => {
+                document.getElementById(cat.id).scrollIntoView({ behavior: 'smooth' });
+            };
+            btn.dataset.target = cat.id;
+            navLinksContainer.appendChild(btn);
+        });
+
+        // Render Content
+        database.forEach((cat, index) => {
+            const section = document.createElement('div');
+            section.className = 'category-section';
+            section.id = cat.id;
+            section.style.animationDelay = `${index * 0.1}s`;
+            
+            section.innerHTML = `
+                <div class="category-header">
+                    <div class="category-icon">${cat.icon}</div>
+                    <h2 class="category-title">${cat.title}</h2>
+                    <span class="category-count">${cat.data.length} اختصار</span>
+                </div>
+                <div class="shortcuts-grid">
+                    ${cat.data.map(item => `
+                        <div class="shortcut-card">
+                            <span class="shortcut-desc">${item.d}</span>
+                            <div class="keys-wrapper">
+                                ${item.k.map(key => {
+                                    let cls = 'modifier';
+                                    if(['Delete', 'Enter', 'Space', 'Backspace', 'Esc', 'Tab', 'Insert', 'Home', 'End', 'Page Up', 'Page Down', 'PrintScreen', 'Caps Lock'].includes(key)) cls = 'action';
+                                    if(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'].includes(key)) cls = 'function';
+                                    return `<kbd class="${cls}">${key}</kbd>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(section);
+        });
+
+        // Active Nav on Scroll
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY + 150;
+            const sections = document.querySelectorAll('.category-section');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.target === current) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if(window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.shortcut-card');
+            const sections = document.querySelectorAll('.category-section');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const desc = card.querySelector('.shortcut-desc').textContent.toLowerCase();
+                if(term === '' || desc.includes(term)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            sections.forEach(sec => {
+                const visibleCards = sec.querySelectorAll('.shortcut-card[style="display: flex;"]');
+                sec.style.display = (term === '' || visibleCards.length > 0) ? 'block' : 'none';
+            });
+
+            statsCount.textContent = `${visibleCount} اختصار`;
+        });
+
+        // Scroll to Top
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
